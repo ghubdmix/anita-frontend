@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import clsx from "clsx";
 import { SocialMediaIcon } from "../svg/SocialMediaIcon";
+import { FilterMobile } from "./FilterMobile";
 
 export const MenuMobile = () => {
   const [visible, setVisible] = useState(false);
@@ -27,11 +28,17 @@ export const MenuMobile = () => {
       {/* menu pegado al fondo */}
       <div
         className={clsx(
-          "fixed bottom-0 left-0 w-full bg-gray-100 text-black flex justify-between items-center p-4 z-50 shadow-[0_-2px_10px_2px_rgba(0,0,0,0.1)] ",
+          "fixed bottom-0 left-0 w-full bg-gray-100 text-black flex justify-between items-center p-4 z-40 shadow-[0_-2px_10px_2px_rgba(0,0,0,0.1)] ",
           visible && "hidden"
         )}
       >
-        <button onClick={toggleMenu} className="cursor-pointer">
+        <button
+          onClick={toggleMenu}
+          aria-label="Abrir menú"
+          aria-expanded={visible}
+          aria-controls="mobile-menu"
+          className="cursor-pointer"
+        >
           <Image
             width={30}
             height={30}
@@ -39,15 +46,7 @@ export const MenuMobile = () => {
             src={"/icons/MenuBurger.svg"}
           />
         </button>
-        <button className="cursor-pointer flex space-x-8 items-center">
-          <p className="uppercase">filtrar</p>
-          <Image
-            width={35}
-            height={35}
-            alt="Filtro"
-            src={"/icons/Filter.svg"}
-          />
-        </button>
+        <FilterMobile />
       </div>
 
       {/* overlay - menu desplegable */}
@@ -59,6 +58,9 @@ export const MenuMobile = () => {
           <div
             onClick={(e) => e.stopPropagation()}
             className="fixed top-0 left-0 w-3/4 h-full bg-white text-black p-4 z-50 shadow-lg flex flex-col"
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
           >
             <button className="mt-auto" onClick={toggleMenu}>
               <Image

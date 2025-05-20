@@ -12,11 +12,9 @@ export const metadata = {
 
 export default async function Home() {
   return (
-    <div>
+    <div className="relative">
       <HeroCarousel />
-
       <CardCarousel />
-
       <MenuMobile />
     </div>
   );

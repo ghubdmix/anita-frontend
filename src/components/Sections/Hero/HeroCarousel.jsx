@@ -2,6 +2,7 @@
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { HeroCarouselController } from "./HeroCarouselController";
+import { SearchMobile } from "@/components/Layout/SearchMobile";
 
 export const HeroCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -28,10 +29,13 @@ export const HeroCarousel = () => {
 
   return (
     <section className="relative h-96">
-      <div ref={refContainer} className="flex h-96 overflow-auto">
+      <div
+        ref={refContainer}
+        className="flex h-96 scrollbar-hidden overflow-auto"
+      >
         {slides.map((src, index) => {
           return (
-            <div key={index} className="relative w-full h-auto shrink-0">
+            <div key={index} className="relative w-full h-auto shrink-0 ">
               <Image className="z-0" fill alt={`image-${index}`} src={src} />
             </div>
           );

@@ -9,4 +9,13 @@
 
 @theme {
   --font-mono: "PT Mono", "sans-serif";
+  --text-gris: rgba(30, 30, 30, 1);
+}
+/* Oculta la barra de scroll sin desactivar el scroll */
+.scrollbar-hidden {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer y Edge */
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }
