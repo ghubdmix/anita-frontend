@@ -25,11 +25,14 @@ export const MenuMobile = () => {
 
   return (
     <>
-      {/* menu pegado al fondo */}
+      {/** ─── Contenedor footer ─── */}
       <div
         className={clsx(
-          "fixed bottom-0 left-0 w-full bg-gray-100 text-black flex justify-between items-center p-4 z-40 shadow-[0_-2px_10px_2px_rgba(0,0,0,0.1)] ",
-          visible && "hidden"
+          "fixed bottom-0 left-0 w-full bg-gray-100 text-black flex justify-between items-center p-4 z-40 shadow-[0_-2px_10px_2px_rgba(0,0,0,0.1)]",
+          "transition-opacity duration-400 ",
+          visible
+            ? "opacity-0 pointer-events-none ease-out"
+            : "opacity-100 ease-in"
         )}
       >
         <button
@@ -37,59 +40,70 @@ export const MenuMobile = () => {
           aria-label="Abrir menú"
           aria-expanded={visible}
           aria-controls="mobile-menu"
-          className="cursor-pointer"
         >
           <Image
             width={30}
             height={30}
+            src="/icons/MenuBurger.svg"
             alt="Menu"
-            src={"/icons/MenuBurger.svg"}
           />
         </button>
         <FilterMobile />
       </div>
 
-      {/* overlay - menu desplegable */}
-      {visible && (
+      {/** ─── OVERLAY ─── */}
+      <div
+        onClick={toggleMenu}
+        className={clsx(
+          "fixed inset-0 bg-white/10 backdrop-blur-md z-40",
+          "transition-opacity duration-400 ",
+          visible
+            ? "opacity-100 pointer-events-auto ease-in"
+            : "opacity-0 pointer-events-none ease-out"
+        )}
+      >
+        {/** ─── PANEL LATERAL ─── */}
         <div
-          onClick={toggleMenu}
-          className="fixed inset-0 bg-white/10 backdrop-blur-md z-40 text-xl font-normal"
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => e.stopPropagation()}
+          className={clsx(
+            "fixed top-0 left-0 h-full w-3/4 bg-white text-black p-4 shadow-lg flex flex-col",
+            "transition-transform duration-400",
+            visible ? "translate-x-0 ease-in " : "-translate-x-full ease-out"
+          )}
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="fixed top-0 left-0 w-3/4 h-full bg-white text-black p-4 z-50 shadow-lg flex flex-col"
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-          >
-            <button className="mt-auto" onClick={toggleMenu}>
-              <Image
-                width={15}
-                height={15}
-                alt="Filtro"
-                className="mb-5"
-                src={"/icons/CloseIcon.svg"}
-              />
-            </button>
+          {/** Botón cerrar **/}
+          <button onClick={toggleMenu} className="self-end mb-5">
+            <Image
+              width={15}
+              height={15}
+              src="/icons/CloseIcon.svg"
+              alt="Cerrar"
+            />
+          </button>
 
-            <ul className="space-y-4 mt-auto">
-              {categories.map(({ title, url }, index) => (
-                <li key={index}>
-                  <Link href={url} className="text-black uppercase">
-                    {title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <span className="flex items-center space-x-12 mt-auto mb-24">
-              <span>Social</span>
-              <a href="#" target="_blank">
-                <SocialMediaIcon />
-              </a>
-            </span>
+          {/** Lista de categorías **/}
+          <ul className="space-y-4 mt-auto">
+            {categories.map(({ title, url }, i) => (
+              <li key={i}>
+                <Link href={url} className="text-black uppercase">
+                  {title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/** Redes sociales **/}
+          <div className="flex items-center space-x-8 mt-auto mb-6">
+            <span>Social</span>
+            <a href="#" target="_blank" rel="noreferrer">
+              <SocialMediaIcon />
+            </a>
           </div>
         </div>
-      )}
+      </div>
     </>
   );
 };

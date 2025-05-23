@@ -2,7 +2,6 @@
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { HeroCarouselController } from "./HeroCarouselController";
-import { SearchMobile } from "@/components/Layout/SearchMobile";
 
 export const HeroCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);

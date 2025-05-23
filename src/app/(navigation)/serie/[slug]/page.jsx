@@ -14,7 +14,7 @@ export default async function SeriePage({ params }) {
   return (
     <div className="px-4 mt-12">
       <p>Home - Obra - Exploraciones</p>
-      <h1 className="p4-10 mt-10">{tituloSerie}</h1>
+      <h1 className="p4-10 mt-10 font-bold text-lg">{tituloSerie}</h1>
       <div>
         {serie.map((s, index) => {
           return (
