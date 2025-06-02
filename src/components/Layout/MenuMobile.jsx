@@ -5,12 +5,17 @@ import { useState } from "react";
 import clsx from "clsx";
 import { SocialMediaIcon } from "../svg/SocialMediaIcon";
 import { FilterMobile } from "./FilterMobile";
+import { PaletteColourArrow } from "../svg/PaletteColourArrow";
+import { PlusIcon } from "../svg/PlusIcon";
 
 export const MenuMobile = () => {
   const [visible, setVisible] = useState(false);
-
+  const [filterVisible, setFilterVisible] = useState(false);
   const toggleMenu = () => {
     setVisible((prev) => !prev);
+  };
+  const toggleFilterMenu = () => {
+    setFilterVisible((prev) => !prev);
   };
 
   const categories = [
@@ -56,7 +61,7 @@ export const MenuMobile = () => {
         onClick={toggleMenu}
         className={clsx(
           "fixed inset-0 bg-white/10 backdrop-blur-md z-40",
-          "transition-opacity duration-400 ",
+          "transition-opacity duration-400",
           visible
             ? "opacity-100 pointer-events-auto ease-in"
             : "opacity-0 pointer-events-none ease-out"
@@ -69,9 +74,9 @@ export const MenuMobile = () => {
           aria-modal="true"
           onClick={(e) => e.stopPropagation()}
           className={clsx(
-            "fixed top-0 left-0 h-full w-3/4 bg-white text-black p-4 shadow-lg flex flex-col",
-            "transition-transform duration-400",
-            visible ? "translate-x-0 ease-in " : "-translate-x-full ease-out"
+            "fixed top-0 left-0 h-full w-3/4 lg:w-full bg-white text-black p-4 shadow-lg flex flex-col",
+            "transition-transform duration-400 lg:duration-600 ",
+            visible ? "translate-x-0 ease-in " : "-translate-x-full ease-out "
           )}
         >
           {/** Botón cerrar **/}

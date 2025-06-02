@@ -22,8 +22,8 @@ export const SearchMobile = () => {
           "fixed inset-0 w-full h-full bg-white text-black",
           "transition-transform duration-400",
           searchVisible
-            ? "translate-x-0 ease-in "
-            : "-translate-x-full ease-out"
+            ? "-translate-x-0 ease-in "
+            : "translate-x-full ease-out"
         )}
       >
         {/* Header: título centrado y botón "X" a la derecha */}

@@ -27,10 +27,10 @@ export const HeroCarousel = () => {
   ];
 
   return (
-    <section className="relative h-96">
+    <section className="relative h-96 md:bg-[#EEEDEE] md:h-[800px] md:flex">
       <div
         ref={refContainer}
-        className="flex h-96 scrollbar-hidden overflow-auto"
+        className="flex h-96 m-auto md:w-[434px] md:h-[688px] scrollbar-hidden overflow-auto"
       >
         {slides.map((src, index) => {
           return (

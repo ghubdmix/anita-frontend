@@ -2,6 +2,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { PlusIcon } from "../svg/PlusIcon";
 import { PaletteColourArrow } from "../svg/PaletteColourArrow";
+import clsx from "clsx";
+import Link from "next/link";
 
 // Tengo que manejar el control de la visibilidad desde el menu mobile, osea desde un solo lugar.
 // estoy teniendo conflictos xq el menuMobile se muestra siempre
@@ -15,26 +17,31 @@ export const FilterMobile = () => {
   };
   return (
     <>
-      {!visible ? (
-        <button
-          onClick={toggleMenu}
-          className="cursor-pointer flex space-x-8 items-center"
-        >
-          <p className="uppercase">filtrar</p>
-          <Image
-            width={35}
-            height={35}
-            alt="Filtro"
-            src={"/icons/Filter.svg"}
-          />
-        </button>
-      ) : (
-        <div className="z-50 fixed inset-0 bg-white w-full h-screen px-6">
-          <div className="flex p-4">
+      <button
+        onClick={toggleMenu}
+        className="cursor-pointer flex space-x-8 items-center"
+      >
+        <p className="uppercase">filtrar</p>
+        <Image width={35} height={35} alt="Filtro" src={"/icons/Filter.svg"} />
+      </button>
+      <div
+        className={clsx(
+          "fixed inset-0 bg-white h-screen px-6 transition-transform duration-500",
+          visible ? "translate-y-0  ease-out" : "-translate-y-full ease-in"
+        )}
+      >
+        <div className="fixed inset-0 bg-white w-full h-screen p-6">
+          <div className="flex">
             <button className="ml-auto cursor-pointer" onClick={toggleMenu}>
-              X
+              <Image
+                width={15}
+                height={15}
+                src="/icons/CloseIcon.svg"
+                alt="Cerrar"
+              />
             </button>
           </div>
+
           <h1 className="uppercase font-extrabold pb-6 ">Serie Name</h1>
 
           <div className="flex space-x-10">
@@ -69,8 +76,11 @@ export const FilterMobile = () => {
 
             <PlusIcon />
           </div>
+          <Link className="mt-5" href={"/"}>
+            Back
+          </Link>
         </div>
-      )}
+      </div>
     </>
   );
 };
