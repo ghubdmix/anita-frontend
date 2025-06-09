@@ -116,4 +116,5 @@ const querys = {
     }
   },
 };
+
 export default querys;
