@@ -26,7 +26,7 @@ export const FilterMobile = () => {
       </button>
       <div
         className={clsx(
-          "fixed inset-0 bg-white h-screen px-6 transition-transform duration-500",
+          "fixed inset-0 lg:max-w-1/4 lg:shadow-[12px_0_4px_2px_rgba(0,0,0,0.1)] bg-white h-screen px-6 transition-transform z-30 duration-500",
           visible ? "translate-y-0  ease-out" : "-translate-y-full ease-in"
         )}
       >

@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
       <body className={`relative font-mono antialiased`}>
         <div className="absolute z-20 w-full">
           <div className="flex justify-between items-center p-4">
-            <div className="hidden md:flex">
+            <div className="hidden lg:flex">
               <MenuDesktop />
             </div>
             <p className="">ANIT</p>

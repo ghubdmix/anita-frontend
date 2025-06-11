@@ -5,8 +5,6 @@ import { useState } from "react";
 import clsx from "clsx";
 import { SocialMediaIcon } from "../svg/SocialMediaIcon";
 import { FilterMobile } from "./FilterMobile";
-import { PaletteColourArrow } from "../svg/PaletteColourArrow";
-import { PlusIcon } from "../svg/PlusIcon";
 
 export const MenuMobile = () => {
   const [visible, setVisible] = useState(false);
@@ -19,13 +17,18 @@ export const MenuMobile = () => {
   };
 
   const categories = [
-    { title: "But also the leap", url: "#" },
-    { title: "Into electronic", url: "#" },
-    { title: "With desktop", url: "#" },
-    { title: "Publishing", url: "#" },
-    { title: "PageMaker including", url: "#" },
-    { title: "Muestras", url: "#" },
-    { title: "Contacto", url: "#" },
+    { title: "Bosque", url: "#" },
+    { title: "Eferv-esencias", url: "#" },
+    { title: "Nervadura Global", url: "#" },
+    { title: "Investiagaciones en Azul", url: "#" },
+    { title: "Ylem", url: "#" },
+    { title: "Geometría y Amor", url: "#" },
+    { title: "Baile Cromático", url: "#" },
+    { title: "Arquelogía de los corazones", url: "#" },
+    { title: "Instalaciones", url: "#" },
+    { title: "Árido", url: "#" },
+    { title: "Tostadas", url: "#" },
+    { title: "Arqueología de los corazones", url: "#" },
   ];
 
   return (
@@ -33,7 +36,7 @@ export const MenuMobile = () => {
       {/** ─── Contenedor footer ─── */}
       <div
         className={clsx(
-          "fixed bottom-0 left-0 w-full bg-gray-100 text-black flex justify-between items-center p-4 z-40 shadow-[0_-2px_10px_2px_rgba(0,0,0,0.1)]",
+          "lg:hidden fixed bottom-0 left-0 w-full bg-gray-100 text-black flex justify-between items-center p-4 z-40 shadow-[0_-2px_10px_2px_rgba(0,0,0,0.1)]",
           "transition-opacity duration-400 ",
           visible
             ? "opacity-0 pointer-events-none ease-out"
@@ -76,7 +79,7 @@ export const MenuMobile = () => {
           className={clsx(
             "fixed top-0 left-0 h-full w-3/4 lg:w-full bg-white text-black p-4 shadow-lg flex flex-col",
             "transition-transform duration-400 lg:duration-600 ",
-            visible ? "translate-x-0 ease-in " : "-translate-x-full ease-out "
+            visible ? "translate-x-0 ease-in " : "-translate-x-full ease-out"
           )}
         >
           {/** Botón cerrar **/}

@@ -1,5 +1,6 @@
 import { MenuMobile } from "@/components/Layout/MenuMobile";
 import { CardCarousel } from "@/components/Sections/Cards/CardCarousel";
+import DesktopView from "@/components/Sections/Desktop/Views/DesktopView";
 import { HeroCarousel } from "@/components/Sections/Hero/HeroCarousel";
 
 export const metadata = {
@@ -11,7 +12,12 @@ export default async function Home() {
   return (
     <div className="relative">
       <HeroCarousel />
-      <CardCarousel />
+      <div className="lg:hidden">
+        <CardCarousel />
+      </div>
+      <div className="hidden lg:flex">
+        <DesktopView />
+      </div>
       <MenuMobile />
     </div>
   );

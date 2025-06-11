@@ -9,7 +9,6 @@ import { PiezaImages } from "../Sections/Pieza/PiezaImages";
 
 export const ProductView = ({ pieza }) => {
   if (pieza === undefined) return null;
-  console.log("Pieza Images: ", pieza.media);
 
   const [toggleButtons, setToggleButtons] = useState({
     button1: false,
