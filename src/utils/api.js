@@ -4,116 +4,45 @@ const AUTH_HEADER = {
   Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
 };
 
+async function fetchFromApi (endpoint) {
+  try {
+    const res = await fetch(`${BASE_URL}${endpoint}`, {
+      method: "GET",
+      headers: AUTH_HEADER,
+    });
+    if (!res.ok) {
+      throw new Error(`API error: ${res.status} ${res.statusText}`);
+    }
+    const resData = await res.json();
+    return resData.data;
+  }
+  catch (error) {
+    console.error("API fetch error:", error);
+    return null;
+  }
+}
+
+
 const querys = {
   getPieza: async (slug) => {
-    try {
-      const res = await fetch(
-        `${BASE_URL}/piezas?filters[slug][$eq]=${slug}&populate=*`,
-        {
-          method: "GET",
-          headers: AUTH_HEADER,
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status} ${res.statusText}`);
-      }
-
-      const resData = await res.json();
-      return resData.data[0];
-      
-    } catch (error) {
-      console.error("API fetch error:", error);
-      return null;
-    }
+    const data = await fetchFromApi(`/piezas?filters[slug][$eq]=${slug}&populate=*`);
+    return Array.isArray(data) && data.length > 0 ? data[0] : null;
   },
   getPiezas: async () => {
-    try {
-      const res = await fetch(
-        `${BASE_URL}/piezas?&populate=*`, 
-        {
-          method: "GET",
-          headers: AUTH_HEADER,
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status} ${res.statusText}`);
-      }
-
-      const resData = await res.json();
-      return resData.data;
-
-    } catch (error) {
-      console.error("API fetch error:", error);
-      return null;
-    }
+    const data = await fetchFromApi(`/piezas?populate=*`);
+    return Array.isArray(data) ? data : [];
   },
   getPiezasBySerie: async (slug) => {
-    try {
-      const res = await fetch(
-        `${BASE_URL}/piezas?filters[serie][slug][$eq]=${slug}&populate=*`,
-        {
-          method: "GET",
-          headers: AUTH_HEADER,
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status} ${res.statusText}`);
-      }
-
-      const resData = await res.json();
-      return resData.data[0];
-
-    } catch (error) {
-      console.error("API fetch error:", error);
-      return null;
-    }
+    const data = await fetchFromApi(`/series?filters[slug][$eq]=${slug}&populate=*`);
+    return Array.isArray(data) && data.length > 0 ? data[0] : null;
   },
   getSerie: async (slug) => {
-    try {
-      const res = await fetch(
-        `${BASE_URL}/series?filters[slug][$eq]=${slug}&populate=*`,
-        {
-          method: "GET",
-          headers: AUTH_HEADER,
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status} ${res.statusText}`);
-      }
-
-      const resData = await res.json();
-      return resData.data[0];
-
-    } catch (error) {
-      console.error("API fetch error:", error);
-      return null;
-    }
+    const data = await fetchFromApi(`/series?filters[slug][$eq]=${slug}&populate=*`);
+    return Array.isArray(data) && data.length > 0 ? data[0] : null;
   },
   getSeries: async () => {
-    try {
-      const res = await fetch(
-        `${BASE_URL}/series?&populate=*`, 
-        {
-          method: "GET",
-          headers: AUTH_HEADER,
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status} ${res.statusText}`);
-      }
-
-      const resData = await res.json();
-      return resData.data;
-
-    } catch (error) {
-      console.error("API fetch error:", error);
-      return null;
-    }
+    const data = await fetchFromApi(`/series?populate=*`);
+    return Array.isArray(data) ? data : [];
   },
 };
 
