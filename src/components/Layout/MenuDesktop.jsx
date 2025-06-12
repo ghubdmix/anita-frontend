@@ -54,26 +54,29 @@ export const MenuDesktop = () => {
       {/* Menú */}
       <div
         className={clsx(
-          "fixed top-0 bottom-0 left-0 h-screen bg-white w-3/4 max-w-[1200px] transition-transform duration-300",
+          "fixed top-0 bottom-0 left-0 h-screen bg-white w-full transition-transform duration-300",
           isMenuOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="h-full flex flex-col">
-          <div className="p-8" onClick={toggleMenu}>
+        <div className="h-full flex flex-col px-10">
+          <div className="py-6" onClick={toggleMenu}>
             <CloseIcon />
           </div>
-          <div className="p-12 flex flex-col h-full gap-10">
+          <div className=" flex flex-col py-6 h-full gap-10">
             <ul>
               {categories.map((category, i) => {
                 return (
-                  <li className="hover:bg-amber-800 p-2 uppercase" key={i}>
+                  <li
+                    className="hover:bg-amber-800 py-2 px-10 uppercase"
+                    key={i}
+                  >
                     <Link href={"#"}>{category.title}</Link>
                   </li>
                 );
               })}
             </ul>
             {/** Redes sociales **/}
-            <div className="flex items-center space-x-8 ">
+            <div className="flex items-center space-x-8 px-10 ">
               <span>Social</span>
               <a href="#" target="_blank" rel="noreferrer">
                 <SocialMediaIcon />
