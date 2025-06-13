@@ -8,7 +8,7 @@ import { FilterMobile } from "@/components/Layout/FilterMobile";
 
 export const DesktopView = () => {
   const { viewMode, isGridView, toggleView, setGridView, setListView } =
-    useViewMode("list");
+    useViewMode("grid");
 
   // Datos de ejemplo - reemplaza con tus datos reales
   const sampleData = [
@@ -96,7 +96,7 @@ export const DesktopView = () => {
     <div className="bg-[#EEEDEE] w-full">
       <div className="px-8">
         {/* Header */}
-        <header className="mb-8 max-w-md space-y-10">
+        <header className="mt-10 max-w-md space-y-12 pl-4">
           <h2 className="text-4xl font-bold text-gray-800 mb-2">
             Exploraciones
           </h2>
@@ -110,7 +110,7 @@ export const DesktopView = () => {
         </header>
 
         {/* Renderizado condicional de las vistas */}
-        <main className="relative mb-10">
+        <main className="relative mb-10 py-10 min-h-[600px]">
           {isGridView ? (
             <HomeGridView data={sampleData} />
           ) : (

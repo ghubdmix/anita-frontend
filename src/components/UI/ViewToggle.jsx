@@ -1,8 +1,6 @@
 import React from "react";
-import { MenuIcon } from "../svg/MenuIcon";
 import { GridViewIcon } from "../svg/GridViewIcon";
 import { ListViewIcon } from "../svg/ListViewIcon";
-import Image from "next/image";
 import { SoundIcon } from "../svg/SoundIcon";
 
 export const ViewToggle = ({ toggleView, viewMode }) => {
@@ -17,7 +15,7 @@ export const ViewToggle = ({ toggleView, viewMode }) => {
           {/* si es grilla mostrar un icono, si es lista otro icono */}
           {viewMode === "grid" ? <GridViewIcon /> : <ListViewIcon />}
           <p className="ml-10">
-            Cambiar a vista de {viewMode === "grid" ? "grilla" : "lista"}
+            Cambiar a vista de {viewMode === "grid" ? "lista" : "grilla"}
           </p>
         </button>
         <p>Scroll or drag</p>

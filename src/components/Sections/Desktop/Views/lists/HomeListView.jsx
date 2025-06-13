@@ -5,7 +5,7 @@ import Link from "next/link";
 import React, { useState, useEffect, useRef } from "react";
 
 export const HomeListView = ({ data }) => {
-  const [activeIndex, setActiveIndex] = useState(2); // Índice activo central
+  const [activeIndex, setActiveIndex] = useState(2);
   const scrollAreaRef = useRef(null);
   const [isScrolling, setIsScrolling] = useState(false);
 
