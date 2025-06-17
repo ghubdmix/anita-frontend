@@ -20,15 +20,12 @@ export const ViewToggle = ({ toggleView, viewMode }) => {
         </button>
         <p>Scroll or drag</p>
         <span className="flex space-x-5 items-center">
-          <p>Activar Sonido</p>
-          <span
-            className="hover:scale-110 transition-transform duration-300
-"
-          >
-            <SoundIcon />
-          </span>
-          <p>{"<"}-</p>
-          <p>-{">"}</p>
+          <p className="hover:scale-120 transition-transform duration-300">
+            {"<"}-
+          </p>
+          <p className="hover:scale-120 transition-transform duration-300">
+            -{">"}
+          </p>
         </span>
       </div>
     </div>

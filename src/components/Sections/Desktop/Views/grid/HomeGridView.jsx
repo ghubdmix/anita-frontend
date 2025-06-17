@@ -1,33 +1,45 @@
+"use client";
+import { useMemo, useState } from "react";
 import { ProductCard } from "./ProductCard";
 
-export const HomeGridView = ({ data }) => {
-  const itemsPerPage = 3;
-  const currentPage = 0;
+const cardConfigs = [
+  { variant: "small", position: "start" },
+  { variant: "wide", position: "end" },
+  { variant: "square", position: "start" },
+];
 
-  const startIndex = currentPage * itemsPerPage;
+const getCurrentItems = (page, data) => {
+  const startIndex = page * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const currentItems = data.slice(startIndex, endIndex);
+  return data.slice(startIndex, endIndex);
+};
 
-  const cardConfigs = [
-    { variant: "small", position: "start" },
-    { variant: "wide", position: "end" },
-    { variant: "square", position: "start" },
-  ];
+const itemsPerPage = 3;
+
+export const HomeGridView = ({ data }) => {
+  console.log("Data: ", data);
+  const [page, setPage] = useState(0);
+  const currentItems = useMemo(() => getCurrentItems(page, data), [page]);
 
   return (
-    <div className="flex flex-row justify-between  overflow-x-auto min-h-[200px] px-4">
+    <div className="flex flex-row justify-between overflow-x-auto min-h-[200px] px-4 gap-x-6">
       {currentItems.map((item, index) => {
         const config = cardConfigs[index % cardConfigs.length];
         const justifyClass =
-          config.position === "start" ? "justify-start" : "justify-end";
-
-        // Si es la tercera tarjeta (index 2), agregamos items-center
+          config.position === "start" ? "justify-start " : "justify-end";
         const extraAlignClass = index === 2 ? "items-center" : "";
+
+        const widthClass =
+          index === 0
+            ? "basis-[300px] lg:basis-[350px]"
+            : index === 1
+            ? "basis-[450px] lg:basis-[590px]"
+            : "basis-[380px] lg:basis-[460px]";
 
         return (
           <div
             key={item.id}
-            className={`flex flex-col ${justifyClass} ${extraAlignClass} flex-1 min-h-[600px]`}
+            className={`flex flex-col ${justifyClass} ${extraAlignClass} min-h-[600px] ${widthClass}`}
           >
             <ProductCard
               item={item}

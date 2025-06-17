@@ -2,6 +2,7 @@ import { MenuMobile } from "@/components/Layout/MenuMobile";
 import { CardCarousel } from "@/components/Sections/Cards/CardCarousel";
 import DesktopView from "@/components/Sections/Desktop/Views/DesktopView";
 import { HeroCarousel } from "@/components/Sections/Hero/HeroCarousel";
+import querys from "@/utils/api";
 
 export const metadata = {
   title: "Anita Vila",
@@ -9,6 +10,7 @@ export const metadata = {
 };
 
 export default async function Home() {
+  const series = await querys.getSeries();
   return (
     <div className="relative">
       <HeroCarousel />
@@ -16,7 +18,7 @@ export default async function Home() {
         <CardCarousel />
       </div>
       <div className="hidden lg:flex">
-        <DesktopView />
+        <DesktopView data={series} />
       </div>
       <MenuMobile />
     </div>

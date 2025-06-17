@@ -9,7 +9,6 @@ export const SearchMobile = () => {
   const [searchVisible, setSearchVisible] = useState(false);
   const handleSearch = () => {
     setSearchVisible((prev) => !prev);
-    console.log("estado: ", searchVisible);
   };
 
   return (

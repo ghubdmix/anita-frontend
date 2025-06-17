@@ -21,11 +21,9 @@ export const PiezaImages = ({ ImageArray }) => {
   const handleIndex = (direction) => {
     if (direction === "left" && activeIndex > 0) {
       setActiveIndex((prev) => prev - 1);
-      console.log(activeIndex);
     }
     if (direction === "right" && activeIndex < totalItems - 1) {
       setActiveIndex((prev) => prev + 1);
-      console.log(activeIndex);
     }
   };
 

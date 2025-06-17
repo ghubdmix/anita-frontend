@@ -55,9 +55,9 @@ export const HomeListView = ({ data }) => {
         key={data[activeIndex].id}
       >
         <h2>Concepto</h2>
-        <p className="max-w-[200px]">{data[activeIndex].concepto}</p>
+        <p className="max-w-[200px]">{data[activeIndex].name}</p>
         <h4>Texto breve</h4>
-        <p className="max-w-[200px]">{data[activeIndex].textoBreve}</p>
+        <p className="max-w-[200px]">{data[activeIndex].description}</p>
       </section>
 
       {/* Área de scroll vertical limitada a la imagen */}
@@ -67,7 +67,7 @@ export const HomeListView = ({ data }) => {
       >
         {/* Imagen fija como pediste */}
         <Image
-          src={data[1].image}
+          src={"/images/lista-image.png"}
           alt="Imagen central"
           width={550}
           height={250}
@@ -95,7 +95,7 @@ export const HomeListView = ({ data }) => {
                 style={{
                   transform: `translateY(${visibleOffset * 70}px)`,
                   opacity,
-                  fontSize: isActive ? "2.5rem" : "2rem",
+                  fontSize: isActive ? "2.2rem" : "1.3rem",
                   zIndex: isActive ? 10 : 1,
                 }}
               >
@@ -104,12 +104,10 @@ export const HomeListView = ({ data }) => {
                     href="#"
                     className="font-bold px-6 py-2 rounded pointer-events-auto"
                   >
-                    {item.title}
+                    {item.name}
                   </Link>
                 ) : (
-                  <p className=" px-6 py-2 text-[#D2D2D269] rounded">
-                    {item.title}
-                  </p>
+                  <p className=" px-6 py-2 rounded">{item.name}</p>
                 )}
               </div>
             );

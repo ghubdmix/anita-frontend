@@ -57,7 +57,7 @@ export const HeroCarousel = () => {
       {/* <div className="absolute z-40 flex justify-center bottom-20 left-0 right-0">
         <ButtonComponent variant={"explorar"}>Explorar</ButtonComponent>
       </div> */}
-      <div className="absolute z-20 flex justify-center bottom-5 left-0 right-0">
+      <div className="absolute z-10 flex justify-center bottom-5 left-0 right-0">
         <HeroCarouselController
           activeIndex={activeIndex}
           setActiveIndex={setActiveIndex}

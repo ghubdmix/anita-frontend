@@ -11,7 +11,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`relative font-mono antialiased`}>
-        <div className="absolute z-20 w-full">
+        <div className="fixed top-0 left-0 w-full z-20 ">
           <div className="flex justify-between items-center p-4">
             <div className="hidden lg:flex">
               <MenuDesktop />

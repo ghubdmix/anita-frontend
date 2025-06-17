@@ -11,7 +11,6 @@ export const MenuDesktop = () => {
 
   const toggleMenu = () => {
     setIsMenuOpen((prev) => !prev);
-    console.log("click", isMenuOpen);
   };
 
   // Efecto para controlar el scroll del body
