@@ -27,3 +27,12 @@
 .scrollbar-hidden::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+.shadow-custom {
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.07);
+}
+:root {
+  --color-secondary-text: #a5a5a5;
+}
+.text-secondary {
+  color: var(--color-secondary-text);
+}
